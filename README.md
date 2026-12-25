@@ -32,10 +32,17 @@ The service worker caches the app shell and quick-view page after the first onli
 - Cloud sync, biometric unlock and strong PIN-gated encryption are not implemented. The existing PIN preference is not an app security boundary. Financial data remains in this browser's local storage; export JSON backups regularly.
 
 ## Storage and compatibility
-App data is saved in browser `localStorage` under `salli-mithura-v1`. This update migrates the existing saved state in place, keeps the same storage key and upgrades the service-worker cache to `salli-mithura-v3`. Clearing Chrome site data can erase local records.
+App data is saved in browser `localStorage` under `salli-mithura-v1`. This update migrates the existing saved state in place, keeps the same storage key and upgrades the service-worker cache to `salli-mithura-v5`. Clearing Chrome site data can erase local records.
 
 ## Checks performed
-- JavaScript syntax check (`node --check`).
-- HTML parsing, duplicate-ID scan and local-asset reference scan.
-- Lightweight startup/interaction smoke tests for initial render, quick expense entry, alert settings and SMS review/import.
+- JavaScript syntax checks (`node --check`) for the app and service worker.
+- HTML/manifest/SVG parsing, duplicate-ID scan, required DOM selector scan and local-asset checks.
+- Corrected month-aware transaction edits, income entries, loan payment logging, weekly payment dates, no-spend checks and notification retry bookkeeping.
 - A full Android Chrome/device acceptance test could not be completed in this environment. Test the published PWA on your phone before relying on it for real financial records.
+
+
+## New settings and reset controls
+
+- Added a Settings tab for light/dark theme, app language, voice input language, budget alerts, notification permission, and PIN management.
+- Added a destructive “Reset everything to zero” action. It clears all months of income and transactions, savings goals, loans, SMS duplicate history, and streak history. It preserves theme, language, bucket percentages/names, rollover preference, PIN, alert preferences, and voice language. The user must confirm before the reset runs.
+- After reset, the current month is recreated with zero income and no transactions, so all financial totals display as zero.

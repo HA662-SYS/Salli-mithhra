@@ -19,3 +19,8 @@
 4. Guarantee offline Sinhala/English voice recognition across devices.
 
 The PWA does not claim these native capabilities are already complete.
+
+
+## Latest update
+- Settings tab added for theme, language, voice language, alerts, notifications and PIN.
+- Reset all financial data action added; preserves app preferences and requires confirmation.
